@@ -311,3 +311,148 @@
 
     width: 5vw;
 }
+
+@media (max-width: 700px) {
+    .page {
+        flex-direction: column;
+    }
+
+    .menu {
+        flex: none;
+        gap: 0.5rem;
+        padding: 1rem;
+    }
+
+    .menu > li > a {
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0.5rem 1rem;
+        font-size: 1.1rem;
+    }
+
+    .main {
+        min-width: 0;
+        padding: 0 1rem 1.5rem;
+    }
+
+    .main > * {
+        flex: 0 0 auto;
+    }
+
+    .subheader {
+        padding: 1.5rem 0;
+    }
+
+    .subheader .title {
+        font-size: clamp(1.75rem, 7vw, 2.25rem);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .subheader .subtitle {
+        margin-top: 0.5rem;
+        font-size: 1.1rem;
+    }
+
+    .wish-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+    }
+
+    .wish, .wish.warning {
+        grid-column: 1;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        gap: 0.5rem;
+        min-width: 0;
+        border: 1px solid #8D8FB6;
+        border-radius: 0.75rem;
+        padding: 1rem;
+    }
+
+    .wish > .date,
+    .wish > .kind,
+    .wish > .recipient,
+    .wish > .claim,
+    .wish > .warning,
+    .wish > .content {
+        grid-column: 1;
+        min-width: 0;
+    }
+
+    .wish > .kind {
+        box-sizing: border-box;
+        width: fit-content;
+        max-width: 100%;
+        padding: 0.25rem 0.75rem;
+        overflow-wrap: anywhere;
+    }
+
+    .wish > .recipient, .wish > .claim {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .wish > .recipient select, .wish > .claim select {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .wish > .content {
+        padding: 0.75rem;
+        font-size: 1.1rem;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .wish-grid > .control {
+        grid-column: 1;
+        justify-self: stretch;
+        display: grid;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+    }
+
+    #editor {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        justify-content: stretch;
+        gap: 0.5rem;
+    }
+
+    #editor > *, #editor > #content:focus {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    #editor select, #editor button, #content {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+    }
+
+    #content, #content:focus {
+        min-height: 10rem;
+        padding: 0.75rem;
+    }
+
+    #submit {
+        justify-self: stretch;
+    }
+
+    #other-select-form {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+        justify-content: stretch;
+        padding-top: 0;
+    }
+
+    #other-select-form > select, #other-select-form > button {
+        grid-column: 1;
+        width: 100%;
+        min-width: 0;
+    }
+}

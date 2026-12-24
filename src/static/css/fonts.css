@@ -16,6 +16,12 @@
     margin: 0;
 }
 
+@media (max-width: 700px) {
+    input, textarea {
+        font-size: 16px;
+    }
+}
+
 .title {
     font-family: AntonSC;
 }
