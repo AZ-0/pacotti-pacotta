@@ -161,7 +161,7 @@ TEMPLATE_WISH_VIEW_OTHER_SELECT_MAIN = r'''
 _TEMPLATE_WISH_RECIPIENTS = r'''
 <div class="recipient">
     <p class="important">Destinataire:</p>
-    <select wishid="{{ wish.id }}" class="recipient" autocomplete="off">
+    <select disabled wishid="{{ wish.id }}" class="recipient" autocomplete="off">
         {% for uid, user in users.items() %}
         <option value="{{ uid }}" {% if uid == wish.recipient.id %} selected{% endif %}>{{ user.name }}</option>
         {% endfor %}
@@ -195,9 +195,9 @@ _TEMPLATE_WISH_WARNING_NOFOREIGN = r'''
 '''.strip()
 
 def _template_wish_list_main(self: bool, foreign: bool):
-    _template_recipients = [r'', _TEMPLATE_WISH_RECIPIENTS][foreign]
-    _template_claimant = [_TEMPLATE_WISH_CLAIMANT, r''][self]
-    _template_warning = [_TEMPLATE_WISH_WARNING_FOREIGN, _TEMPLATE_WISH_WARNING_NOFOREIGN][foreign]
+    _template_recipients = _TEMPLATE_WISH_RECIPIENTS if foreign else r''
+    _template_claimant = r'' if self else _TEMPLATE_WISH_CLAIMANT
+    _template_warning = _TEMPLATE_WISH_WARNING_FOREIGN if foreign else _TEMPLATE_WISH_WARNING_NOFOREIGN
 
     return r'''
 <div class="wish-grid">

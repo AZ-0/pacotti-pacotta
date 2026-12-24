@@ -31,7 +31,7 @@
                         <p class="important kind">{{ wish.kind }}</p>
                         <div class="recipient">
                             <p class="important">Destinataire:</p>
-                            <select wishid="{{ wish.id }}" class="recipient" autocomplete="off">
+                            <select disabled wishid="{{ wish.id }}" class="recipient" autocomplete="off">
                                 {% for uid, user in users.items() %}
                                 <option value="{{ uid }}" {% if uid == wish.recipient.id %} selected{% endif %}>{{ user.name }}</option>
                                 {% endfor %}
@@ -51,7 +51,7 @@
                             </select>
                         </div>
                         {% endif %}
-                        {% if wish.hidden %}<p class="important warning">Ce souhait est une surprise !</p>{% endif %}
+                        {% if wish.foreign %}<p class="important warning">Ce souhait est proposé par {{ wish.maker.name }}{% if wish.hidden %} — c'est une surprise !{% endif %}</p>{% endif %}
                         <p class="content">
                             {{ wish.content }}
                         </p>

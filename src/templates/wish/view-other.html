@@ -44,7 +44,7 @@
                             </select>
                         </div>
                         {% endif %}
-                        {% if wish.foreign %}<p class="important warning">Ce souhait est proposé par {{ wish.maker.name }}{% if wish.hidden %} — c'est une surprise !{% endif %}</p>{% endif %}
+                        {% if wish.hidden %}<p class="important warning">Ce souhait est une surprise !</p>{% endif %}
                         <p class="content">
                             {{ wish.content }}
                         </p>
