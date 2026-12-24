@@ -40,3 +40,24 @@
 .page > li > a > p {
     max-width: 10vw;
 }
+
+@media (max-width: 700px) {
+    .page {
+        justify-content: center;
+        padding: 1.5rem 1rem;
+    }
+
+    .page > li > a > div {
+        box-sizing: border-box;
+        width: min(70vw, 320px);
+        height: min(70vw, 320px);
+        padding: 1rem;
+    }
+
+    .page > li > a > p {
+        max-width: none;
+        margin-top: 0.75rem;
+        font-size: 1.25rem;
+        font-weight: bold;
+    }
+}

@@ -47,3 +47,40 @@ body {
 #err {
     color: red;
 }
+
+@media (max-width: 700px) {
+    body {
+        box-sizing: border-box;
+        padding: 2rem 1rem;
+    }
+
+    #splash {
+        position: static;
+        width: 100%;
+        height: auto;
+        gap: 0.75rem;
+    }
+
+    #logo {
+        width: min(25vw, 100px);
+        height: auto;
+    }
+
+    #title {
+        font-size: clamp(2rem, 9vw, 3rem);
+    }
+
+    #authdiv {
+        position: static;
+        width: 100%;
+        margin-top: 3rem;
+    }
+
+    #authform input {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 24rem;
+        min-height: 48px;
+        margin-top: 1rem;
+    }
+}

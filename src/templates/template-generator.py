@@ -25,8 +25,10 @@ def _template_generic(style, template_page, *scripts):
 <!DOCTYPE html>
 <html>
     <head>
-        <link rel="stylesheet" type="text/css" href="/static/css/generic.css"/>
-        <link rel="stylesheet" type="text/css" href="/static/css/%s.css"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <link rel="stylesheet" type="text/css" href="{{ url('static', filename='css/fonts.css') }}"/>
+        <link rel="stylesheet" type="text/css" href="{{ url('static', filename='css/generic.css') }}"/>
+        <link rel="stylesheet" type="text/css" href="{{ url('static', filename='css/%s.css') }}"/>
         %s
     </head>
     <body>

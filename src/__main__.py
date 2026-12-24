@@ -29,7 +29,7 @@ async def dump(req: web.Request):
     return web.FileResponse(db.DB_PATH)
 
 
-routes.static('/static', 'src/static')
+routes.static('/static', 'src/static', name='static', append_version=True)
 
 
 async def basic_context(req: web.Request) -> dict[str]:
